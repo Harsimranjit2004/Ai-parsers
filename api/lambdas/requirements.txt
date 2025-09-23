@@ -1,0 +1,3 @@
+boto3
+botocore
+openai>=1.0.0

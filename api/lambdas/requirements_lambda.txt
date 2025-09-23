@@ -1,2 +1,0 @@
-# Keep this non-empty so CDK uploads a real zip.
-# For now we rely on AWS’s built-in boto3 in Lambda; no extra deps needed.

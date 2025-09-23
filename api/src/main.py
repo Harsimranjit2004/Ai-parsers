@@ -8,6 +8,12 @@ app = FastAPI(
     version=settings.APP_VERSION,
     debug=settings.DEBUG
 )
+# src/main.py (extend)
+from .api.routes.clients import router as clients_router
+from .api.routes.statements import router as statements_router
+
+app.include_router(clients_router, tags=["clients"])
+app.include_router(statements_router, tags=["statements"])
 
 # Register routes
 app.include_router(health_router, tags=["system"])
