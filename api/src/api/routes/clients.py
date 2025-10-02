@@ -79,7 +79,13 @@ def client_documents(
     status: Optional[str] = None,
 ):
     # If you have GSI `client-documents-index` (PK=client_id, SK=created_at), switch to query().
-    q = TBL_DOCUMENTS.scan(Limit=limit, ExclusiveStartKey=dec_cursor(cursor) or None)
+    # q = TBL_DOCUMENTS.scan(Limit=limit, ExclusiveStartKey=dec_cursor(cursor) or None)
+    # ✅ CORRECT (alternative)
+    scan_params = {"Limit": limit}
+    if cursor and dec_cursor(cursor):
+        scan_params["ExclusiveStartKey"] = dec_cursor(cursor)
+
+    q = TBL_DOCUMENTS.scan(**scan_params)
     items = [i for i in q.get("Items", []) if i.get("client_id")==client_id]
     if status:
         items = [i for i in items if i.get("status")==status]

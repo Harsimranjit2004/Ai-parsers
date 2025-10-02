@@ -1,5 +1,6 @@
 # src/main.py
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from .config.settings import settings
 from .api.routes.health import router as health_router
 from .api.routes.documents import router as documents_router
@@ -8,6 +9,17 @@ app = FastAPI(
     version=settings.APP_VERSION,
     debug=settings.DEBUG
 )
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+       "*" 
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
 # src/main.py (extend)
 from .api.routes.clients import router as clients_router
 from .api.routes.statements import router as statements_router
